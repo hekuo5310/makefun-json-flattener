@@ -8,8 +8,9 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+const NEEDS_QUOTE = /[",\n\r]/;
 function quote(s: string): string {
-  return /[",\n\r]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
+  return NEEDS_QUOTE.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
 }
 
 function solve(text: string): string {
